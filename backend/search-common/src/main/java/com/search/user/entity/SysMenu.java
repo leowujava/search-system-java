@@ -30,3 +30,4 @@ public class SysMenu extends BaseEntity {
 
     private Integer visible;
 }
+

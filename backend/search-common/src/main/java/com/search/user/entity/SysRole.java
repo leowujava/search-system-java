@@ -20,3 +20,4 @@ public class SysRole extends BaseEntity {
 
     private Integer status;
 }
+

@@ -28,3 +28,4 @@ public class SysUser extends BaseEntity {
 
     private Long deptId;
 }
+
