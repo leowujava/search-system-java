@@ -29,7 +29,7 @@ public class AuthenticationFilter extends OncePerRequestFilter {
     protected boolean shouldNotFilter(HttpServletRequest request) {
         String path = request.getRequestURI();
         AntPathMatcher matcher = new AntPathMatcher();
-        for (String p : new String[]{"/auth/login", "/auth/logout", "/auth/refresh", "/swagger-ui/**", "/v3/api-docs/**", "/doc.html", "/webjars/**", "/favicon.ico", "/upload/**"}) {
+        for (String p : new String[]{"/api/auth/login", "/api/auth/logout", "/api/auth/refresh", "/swagger-ui/**", "/v3/api-docs/**", "/doc.html", "/webjars/**", "/favicon.ico", "/upload/**"}) {
             if (matcher.match(p, path)) {
                 return true;
             }

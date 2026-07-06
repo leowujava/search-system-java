@@ -26,6 +26,10 @@ jwt:
   refresh-expiration: 604800000
 file:
   path: ./uploads/
+elasticsearch:
+  hosts: localhost:9200
+  username: elastic
+  password: elastic
 knife4j:
   enable: true
   setting:

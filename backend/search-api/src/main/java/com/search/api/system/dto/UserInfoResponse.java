@@ -1,5 +1,6 @@
 package com.search.api.system.dto;
 
+import com.search.api.system.vo.MenuTreeVO;
 import com.search.api.system.vo.UserVO;
 import lombok.Data;
 
@@ -14,4 +15,6 @@ public class UserInfoResponse {
     private List<String> roles;
 
     private Set<String> permissions;
+
+    private List<MenuTreeVO> menus;
 }

@@ -5,7 +5,11 @@
     <modelVersion>4.0.0</modelVersion>
     <parent><groupId>com.search</groupId><artifactId>search-system</artifactId><version>1.0.0</version></parent>
     <artifactId>search-app</artifactId>
-    <dependencies><dependency><groupId>com.search</groupId><artifactId>search-api</artifactId></dependency></dependencies>
+    <dependencies>
+        <dependency><groupId>com.search</groupId><artifactId>search-api</artifactId></dependency>
+        <dependency><groupId>com.search</groupId><artifactId>search-service</artifactId></dependency>
+        <dependency><groupId>co.elastic.clients</groupId><artifactId>elasticsearch-java</artifactId></dependency>
+    </dependencies>
     <build>
         <plugins>
             <plugin><groupId>org.springframework.boot</groupId><artifactId>spring-boot-maven-plugin</artifactId>

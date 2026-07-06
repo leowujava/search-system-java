@@ -1,5 +1,6 @@
 package com.search.common.utils;
 
+import com.search.common.core.SecurityUser;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;

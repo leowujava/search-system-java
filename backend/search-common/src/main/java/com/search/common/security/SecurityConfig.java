@@ -30,7 +30,7 @@ public class SecurityConfig {
             .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .exceptionHandling(e -> e.authenticationEntryPoint(authenticationEntryPointFilter))
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/auth/login", "/auth/logout", "/auth/refresh").permitAll()
+                .requestMatchers("/api/auth/login", "/api/auth/logout", "/api/auth/refresh", "/api/search/v1/**").permitAll()
                 .anyRequest().authenticated()
             );
         http.addFilterBefore(authenticationFilter, UsernamePasswordAuthenticationFilter.class);

@@ -71,11 +71,12 @@ const handleLogin = () => {
       loading.value = true
       try {
         await userStore.login(loginForm)
+        await userStore.getUserInfo()
         ElMessage.success('登录成功')
         router.push('/')
       } catch (e) {
         // Error already handled in request interceptor
-      } finally {
+} finally {
         loading.value = false
       }
     }

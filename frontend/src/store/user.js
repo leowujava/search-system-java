@@ -9,6 +9,37 @@ export const useUserStore = defineStore('user', () => {
   const permissions = ref(new Set())
   const menus = ref([])
 
+  const filterTreeMenus = (menuList) => {
+    if (!Array.isArray(menuList)) return []
+    return menuList
+      .filter(menu => menu.type === 1 && menu.visible === 1)
+      .map(menu => ({
+        id: menu.id,
+        name: menu.name,
+        path: menu.path,
+        component: menu.component,
+        icon: menu.icon,
+        type: menu.type,
+        visible: menu.visible
+      }))
+  }
+
+  const cleanMenuTree = (menuList) => {
+    if (!Array.isArray(menuList)) return []
+    return menuList
+      .filter(menu => menu.type === 0 || (menu.type === 1 && menu.visible === 1))
+      .map(menu => ({
+        id: menu.id,
+        name: menu.name,
+        path: menu.path,
+        component: menu.component,
+        icon: menu.icon,
+        type: menu.type,
+        visible: menu.visible,
+        children: cleanMenuTree(menu.children)
+      }))
+  }
+
   const login = async (loginForm) => {
     const res = await request.post('/auth/login', loginForm)
     token.value = res.data.token
@@ -32,11 +63,12 @@ export const useUserStore = defineStore('user', () => {
   }
 
   const getUserInfo = async () => {
-    const res = await request.get('/user/info')
-    userInfo.value = res.data
-    roles.value = res.data.roles || []
-    permissions.value = new Set(res.data.permissions || [])
-    menus.value = res.data.menus || []
+    const res = await request.get('/auth/info')
+    const data = res.data || {}
+    userInfo.value = data.user || data || null
+    roles.value = data.roles || []
+    permissions.value = new Set(data.permissions || [])
+    menus.value = cleanMenuTree(data.menus)
     return res
   }
 

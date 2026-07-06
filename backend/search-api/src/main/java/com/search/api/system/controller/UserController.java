@@ -16,12 +16,13 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.*;
 
+import com.search.api.system.dto.UserInfoResponse;
 import java.util.List;
 import java.util.stream.Collectors;
 
 @Tag(name = "用户管理")
 @RestController
-@RequestMapping("/user")
+@RequestMapping("/api/user")
 @RequiredArgsConstructor
 public class UserController {
 
@@ -42,9 +43,19 @@ public class UserController {
         return Result.success(userMapper.selectPage(page, queryWrapper));
     }
 
+    @GetMapping("/info")
+    @Operation(summary = "获取用户信息")
+    public Result<SysUser> info() {
+        SysUser user = userMapper.selectById(1L);
+        if (user != null) {
+            user.setPassword(null);
+        }
+        return Result.success(user);
+    }
+
     @GetMapping("/{id}")
     @Operation(summary = "获取用户详情")
-    public Result<SysUser> getById(@PathVariable Long id) {
+    public Result<SysUser> getById(@PathVariable("id") Long id) {
         SysUser user = userMapper.selectById(id);
         if (user != null) {
             user.setPassword(null);
@@ -105,18 +116,35 @@ public class UserController {
 
     @DeleteMapping("/{id}")
     @Operation(summary = "删除用户（逻辑删除）")
-    public Result<Void> delete(@PathVariable Long id) {
+    public Result<Void> delete(@PathVariable("id") Long id) {
         userMapper.deleteById(id);
         return Result.success();
     }
 
     @PostMapping("/resetPwd")
     @Operation(summary = "重置密码")
-    public Result<Void> resetPwd(@RequestParam Long id, @RequestParam String password) {
+    public Result<Void> resetPwd(@RequestParam("id") Long id, @RequestParam("password") String password) {
         SysUser user = new SysUser();
         user.setId(id);
         user.setPassword(passwordEncoder.encode(password));
         userMapper.updateById(user);
+        return Result.success();
+    }
+
+    @PostMapping("/changePwd")
+    @Operation(summary = "修改密码")
+    public Result<Void> changePwd(@RequestParam("oldPwd") String oldPwd, @RequestParam("newPwd") String newPwd) {
+        SysUser user = userMapper.selectById(1L);
+        if (user == null) {
+            return Result.error("用户不存在");
+        }
+        if (!passwordEncoder.matches(oldPwd, user.getPassword())) {
+            return Result.error("原密码错误");
+        }
+        SysUser updateUser = new SysUser();
+        updateUser.setId(user.getId());
+        updateUser.setPassword(passwordEncoder.encode(newPwd));
+        userMapper.updateById(updateUser);
         return Result.success();
     }
 

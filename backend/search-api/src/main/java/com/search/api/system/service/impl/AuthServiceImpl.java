@@ -91,6 +91,9 @@ public class AuthServiceImpl implements AuthService {
         response.setRoles(roleNames);
         response.setPermissions(permissions);
 
+        List<MenuTreeVO> menuTree = getMenuTree(user.getId());
+        response.setMenus(menuTree);
+
         userMapper.updateById(user);
 
         return response;
@@ -145,6 +148,7 @@ public class AuthServiceImpl implements AuthService {
         response.setUser(userVO);
         response.setRoles(roleNames);
         response.setPermissions(permissions);
+        response.setMenus(getMenuTree(userId));
 
         return response;
     }
@@ -204,9 +208,9 @@ public class AuthServiceImpl implements AuthService {
 
     private List<MenuTreeVO> buildMenuTree(List<SysMenu> menus) {
         return menus.stream()
-                .filter(m -> m.getParentId() == null || m.getParentId() == 0)
+                .filter(m -> m.getParentId() == null || m.getParentId() == 0L)
                 .map(m -> convertMenuTreeVO(m))
-                .peek(m -> m.setChildren(buildChildren(0, menus)))
+                .peek(m -> m.setChildren(buildChildren(m.getId(), menus)))
                 .sorted(Comparator.comparing(MenuTreeVO::getSort, Comparator.nullsLast(Comparator.naturalOrder())))
                 .collect(Collectors.toList());
     }

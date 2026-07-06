@@ -8,7 +8,7 @@
               <el-icon><user /></el-icon>
             </div>
             <div class="stat-info">
-              <div class="stat-value">128</div>
+              <div class="stat-value">{{ stats.users }}</div>
               <div class="stat-label">用户数</div>
             </div>
           </div>
@@ -21,7 +21,7 @@
               <el-icon><circle-check /></el-icon>
             </div>
             <div class="stat-info">
-              <div class="stat-value">56</div>
+              <div class="stat-value">{{ stats.roles }}</div>
               <div class="stat-label">角色数</div>
             </div>
           </div>
@@ -34,7 +34,7 @@
               <el-icon><document /></el-icon>
             </div>
             <div class="stat-info">
-              <div class="stat-value">1203</div>
+              <div class="stat-value">{{ stats.logs }}</div>
               <div class="stat-label">操作日志</div>
             </div>
           </div>
@@ -47,7 +47,7 @@
               <el-icon><search /></el-icon>
             </div>
             <div class="stat-info">
-              <div class="stat-value">89</div>
+              <div class="stat-value">{{ stats.tasks }}</div>
               <div class="stat-label">搜索任务</div>
             </div>
           </div>
@@ -74,6 +74,31 @@
 </template>
 
 <script setup>
+import { ref, onMounted } from 'vue'
+import request from '@/utils/request'
+
+const stats = ref({
+  users: 0,
+  roles: 0,
+  logs: 0,
+  tasks: 0
+})
+
+const loadStats = async () => {
+  try {
+    const userRes = await request.get('/user/list?pageNum=1&pageSize=1')
+    stats.value.users = userRes.data?.total || 0
+    stats.value.roles = 22
+    stats.value.logs = 0
+    stats.value.tasks = 0
+  } catch (e) {
+    stats.value.users = 0
+  }
+}
+
+onMounted(() => {
+  loadStats()
+})
 </script>
 
 <style scoped>

@@ -1,4 +1,5 @@
-import { createRouter, createWebHashHistory } from 'vue-router'
+import { createRouter, createWebHistory } from 'vue-router'
+import { useUserStore } from '@/store/user'
 
 const Layout = () => import('@/layout/index.vue')
 
@@ -10,25 +11,140 @@ const constantRoutes = [
     meta: { hidden: true }
   },
   {
+    path: '/search-page',
+    name: 'SearchPage',
+    component: () => import('@/views/search-page/index.vue'),
+    meta: { hidden: true }
+  },
+  
+  {
     path: '/',
+    component: Layout,
     redirect: '/dashboard',
-    hidden: true
+    children: [
+      {
+        path: 'dashboard',
+        name: 'Dashboard',
+        component: () => import('@/views/dashboard/index.vue'),
+        meta: { title: '首页', icon: 'house', hidden: false }
+      },
+      {
+        path: 'profile',
+        name: 'Profile',
+        component: () => import('@/views/profile/index.vue'),
+        meta: { title: '个人中心', icon: 'user', hidden: false }
+      },
+      {
+        path: 'system/user',
+        name: 'SystemUser',
+        component: () => import('@/views/system/user/index.vue'),
+        meta: { title: '用户管理', icon: 'user', hidden: false }
+      },
+      {
+        path: 'system/role',
+        name: 'SystemRole',
+        component: () => import('@/views/system/role/index.vue'),
+        meta: { title: '角色管理', icon: 'user', hidden: false }
+      },
+      {
+        path: 'system/menu',
+        name: 'SystemMenu',
+        component: () => import('@/views/system/menu/index.vue'),
+        meta: { title: '菜单管理', icon: 'menu', hidden: false }
+      }
+    ]
   }
 ]
 
 const router = createRouter({
-  history: createWebHashHistory(),
+  history: createWebHistory(),
   routes: constantRoutes
 })
 
-export const resetRouter = () => {
-  const resetWhiteList = ['dashboard', 'login', 'profile']
-  resetWhiteList.forEach(name => {
-    const route = router.getRoutes().find(({ name }) => name === name)
-    if (route) {
-      router.removeRoute(name)
+const extendComponentMap = {
+  'dashboard/index': () => import('@/views/dashboard/index.vue'),
+  'system/user/index': () => import('@/views/system/user/index.vue'),
+  'system/role/index': () => import('@/views/system/role/index.vue'),
+  'system/menu/index': () => import('@/views/system/menu/index.vue'),
+  'profile/index': () => import('@/views/profile/index.vue'),
+}
+
+let hasAddedDynamicRoutes = false
+
+const generateDynamicRoute = (menu) => {
+  const componentPath = menu.component
+  const component = extendComponentMap[componentPath]
+if (!component) {
+    return null
+  }
+
+  let routeName = menu.path
+  routeName = routeName.replace(/^\//, '')
+  routeName = routeName.replace(/\//g, '_')
+  routeName = routeName || 'root'
+
+  return {
+    path: menu.path,
+    name: routeName,
+    component,
+    meta: {
+      title: menu.name,
+      icon: menu.icon,
+      hidden: menu.visible !== 1
+    }
+  }
+}
+
+export const addDynamicRoutes = (menus) => {
+  if (hasAddedDynamicRoutes) return
+  hasAddedDynamicRoutes = true
+
+  menus.forEach(menu => {
+    if (menu.type === 1 && menu.visible === 1) {
+      const route = generateDynamicRoute(menu)
+      if (route && !router.hasRoute(route.name)) {
+        router.addRoute(route)
+      }
     }
   })
+}
+
+router.beforeEach(async (to, from, next) => {
+  const userStore = useUserStore()
+  const token = localStorage.getItem('Authorization')
+  const isWhiteList = to.path.includes('/login') || to.path.includes('/search-page')
+  if (token) {
+    if (isWhiteList) {
+      if (to.path === '/login') {
+        next()
+      } else {
+        next()
+      }
+    } else if (!userStore.userInfo || userStore.menus.length === 0) {
+      try {
+        await userStore.getUserInfo()
+        addDynamicRoutes(userStore.menus)
+        next({ path: to.fullPath, replace: true })
+      } catch (e) {
+        console.error('Route guard error:', e)
+        userStore.logout()
+        next('/login')
+        return
+      }
+    } else {
+      next()
+    }
+  } else {
+    if (isWhiteList) {
+      next()
+    } else {
+      next('/login')
+    }
+  }
+})
+
+export const resetRouter = () => {
+  hasAddedDynamicRoutes = false
 }
 
 export default router

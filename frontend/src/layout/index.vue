@@ -14,10 +14,7 @@
         router
       >
         <template v-for="menu in menus" :key="menu.id">
-          <el-menu-item v-if="menu.type === 1 && menu.visible === 1" :index="menu.path">
-            <el-icon><component :is="menu.icon" /></el-icon>
-            <span>{{ menu.name }}</span>
-          </el-menu-item>
+          <menu-content :menu="menu" :resolveIcon="resolveIcon" />
         </template>
       </el-menu>
     </div>
@@ -33,7 +30,7 @@
           <el-dropdown trigger="click">
             <span class="dropdown-link">
               {{ userStore.userInfo?.nickname || '管理员' }}
-              <el-icon><arrow-down /></el-icon>
+              <el-icon><ArrowDown /></el-icon>
             </span>
             <template #dropdown>
               <el-dropdown-menu>
@@ -44,12 +41,6 @@
           </el-dropdown>
         </div>
       </div>
-      <div class="tags-view-container">
-        <div class="tags-view-wrapper">
-          <div class="tag active">首页</div>
-        </div>
-      </div>
-      <div class="tags-view">{{ mainContent }}</div>
       <el-main>
         <router-view />
       </el-main>
@@ -63,6 +54,10 @@ import { useRoute, useRouter } from 'vue-router'
 import { useUserStore } from '@/store/user'
 import { useAppStore } from '@/store/app'
 import { ElMessageBox } from 'element-plus'
+import {
+  HomeFilled, Menu, Search, Monitor, User, Document, Tools, ArrowDown
+} from '@element-plus/icons-vue'
+import MenuContent from './MenuContent.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -73,6 +68,20 @@ const menus = computed(() => userStore.menus)
 const activeMenu = computed(() => route.path)
 const collapsed = computed(() => appStore.collapsed)
 const mainContent = ''
+
+const iconMap = {
+  dashboard: HomeFilled,
+  system: Menu,
+  search: Search,
+  monitor: Monitor,
+  user: User,
+  document: Document,
+  tools: Tools
+}
+
+const resolveIcon = (icon) => {
+  return iconMap[icon] || null
+}
 
 const goProfile = () => {
   router.push('/profile')

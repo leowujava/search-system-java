@@ -17,6 +17,6 @@ public class UserQueryRequest extends PageRequest {
     private Long deptId;
 
     public int getLimit() {
-        return this.pageSize;
+        return getPageSize();
     }
 }
