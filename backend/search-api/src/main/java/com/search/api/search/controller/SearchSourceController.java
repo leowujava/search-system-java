@@ -7,6 +7,7 @@ import com.search.api.search.dto.SearchSourceSaveRequest;
 import com.search.common.core.Result;
 import com.search.search.entity.SearchSource;
 import com.search.search.mapper.SearchSourceMapper;
+import com.search.common.search.service.SourceTestService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
@@ -20,6 +21,7 @@ import org.springframework.web.bind.annotation.*;
 public class SearchSourceController {
 
     private final SearchSourceMapper sourceMapper;
+    private final SourceTestService sourceTestService;
 
     @GetMapping("/list")
     @Operation(summary = "数据源列表（分页）")
@@ -97,19 +99,35 @@ public class SearchSourceController {
 
     @PostMapping("/testConnection")
     @Operation(summary = "测试连接")
-    public Result<Void> testConnection(@RequestParam("id") Long id) {
+    public Result<java.util.Map<String, Object>> testConnection(@RequestParam("id") Long id) {
         SearchSource source = sourceMapper.selectById(id);
         if (source == null) {
             return Result.error("数据源不存在");
         }
-        source.setTestStatus(1);
-        source.setTestResult("连接成功");
-        sourceMapper.updateById(source);
-        return Result.success();
+        
+        java.util.Map<String, Object> result = new java.util.HashMap<>();
+        try {
+            String testResult = sourceTestService.testSourceConnection(source);
+            source.setTestStatus(1);
+            source.setTestResult(testResult);
+            sourceMapper.updateById(source);
+            result.put("testStatus", 1);
+            result.put("testResult", testResult);
+            return Result.success(result);
+        } catch (Exception e) {
+            source.setTestStatus(2);
+            source.setTestResult("连接失败: " + e.getMessage());
+            sourceMapper.updateById(source);
+            result.put("testStatus", 2);
+            result.put("testResult", "连接失败: " + e.getMessage());
+            return Result.error(500, "连接失败: " + e.getMessage());
+        }
     }
 
     private static String getSourceTypeLabel(String type) {
-        if (type == null) return "--";
+        if (type == null) {
+            return "--";
+        }
         var map = new java.util.LinkedHashMap<String, String>();
         map.put("MYSQL", "MySQL");
         map.put("ELASTICSEARCH", "Elasticsearch");

@@ -265,16 +265,22 @@ const handleDelete = async (row) => {
     ElMessage.success('删除成功')
     loadData()
   } catch (e) {
-    if (e !== false) {
-      ElMessage.error('删除失败')
-    }
+    if (e === 'cancel') return
+    ElMessage.error('删除失败')
   }
 }
 
 const handleTest = async (row) => {
   try {
-    await testConnection(row.id)
-    ElMessage.success('测试连接成功')
+    const res = await testConnection(row.id)
+    const testResult = res.data?.testResult
+    const testStatus = res.data?.testStatus
+    
+    if (testStatus === 1) {
+      ElMessage.success(`测试连接成功: ${testResult}`)
+    } else {
+      ElMessage.error(`测试连接失败: ${testResult}`)
+    }
     loadData()
   } catch (e) {
     ElMessage.error('测试连接失败')
