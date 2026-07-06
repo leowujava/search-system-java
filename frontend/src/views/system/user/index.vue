@@ -10,7 +10,7 @@
             <el-input v-model="queryParams.phone" placeholder="请输入手机号" clearable />
           </el-form-item>
           <el-form-item label="状态">
-            <el-select v-model="queryParams.status" placeholder="请选择" clearable>
+            <el-select v-model="queryParams.status" placeholder="请选择" clearable style="width: 100px">
               <el-option label="正常" :value="1" />
               <el-option label="禁用" :value="0" />
             </el-select>
@@ -294,9 +294,8 @@ const handleDelete = async (row) => {
     ElMessage.success('删除成功')
     loadData()
   } catch (e) {
-    if (e !== false) {
-      ElMessage.error('删除失败')
-    }
+    if (e === 'cancel') return
+    ElMessage.error('删除失败')
   }
 }
 
@@ -309,9 +308,8 @@ const handleBatchDelete = async () => {
     ElMessage.success('批量删除成功')
     loadData()
   } catch (e) {
-    if (e !== false) {
-      ElMessage.error('批量删除失败')
-    }
+    if (e === 'cancel') return
+    ElMessage.error('批量删除失败')
   }
 }
 

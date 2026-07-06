@@ -10,7 +10,7 @@
             <el-input-number v-model="queryParams.sourceId" :min="1" placeholder="数据源ID" style="width: 150px" />
           </el-form-item>
           <el-form-item label="状态">
-            <el-select v-model="queryParams.status" placeholder="请选择" clearable>
+            <el-select v-model="queryParams.status" placeholder="请选择" clearable style="width: 120px">
               <el-option label="启用" :value="1" />
               <el-option label="禁用" :value="0" />
             </el-select>
@@ -74,7 +74,7 @@
           <el-input-number v-model="formData.sourceId" :min="1" style="width: 100%" />
         </el-form-item>
         <el-form-item label="查询类型" prop="queryType">
-          <el-select v-model="formData.queryType">
+          <el-select v-model="formData.queryType" style="width: 100%">
             <el-option label="关键词搜索" value="KEYWORD" />
             <el-option label="语义搜索" value="SEMANTIC" />
             <el-option label="混合搜索" value="HYBRID" />
@@ -239,7 +239,7 @@ const handleDelete = async (row) => {
     await deleteConfig(row.id)
     ElMessage.success('删除成功')
     loadData()
-  } catch (e) { if (e !== false) ElMessage.error('删除失败') }
+  } catch (e) { if (e === 'cancel') return }
 }
 
 const resetForm = () => { formRef.value?.resetFields() }

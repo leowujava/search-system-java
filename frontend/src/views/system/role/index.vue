@@ -10,7 +10,7 @@
             <el-input v-model="queryParams.code" placeholder="请输入角色编码" clearable />
           </el-form-item>
           <el-form-item label="状态">
-            <el-select v-model="queryParams.status" placeholder="请选择" clearable>
+            <el-select v-model="queryParams.status" placeholder="请选择" clearable style="width: 120px">
               <el-option label="正常" :value="1" />
               <el-option label="禁用" :value="0" />
             </el-select>
@@ -80,7 +80,7 @@
           <el-input-number v-model="formData.sort" :min="0" :max="999" />
         </el-form-item>
         <el-form-item label="数据权限" prop="dataScope">
-          <el-select v-model="formData.dataScope">
+          <el-select v-model="formData.dataScope" style="width: 100%">
             <el-option label="全部数据" :value="1" />
             <el-option label="本部门及以下" :value="2" />
             <el-option label="本部门" :value="3" />
@@ -257,9 +257,7 @@ const handleDelete = async (row) => {
     ElMessage.success('删除成功')
     loadData()
   } catch (e) {
-    if (e !== false) {
-      ElMessage.error('删除失败')
-    }
+    if (e === 'cancel') return;
   }
 }
 

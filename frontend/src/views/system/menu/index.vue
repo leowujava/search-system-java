@@ -7,7 +7,7 @@
             <el-input v-model="queryParams.name" placeholder="请输入菜单名称" clearable />
           </el-form-item>
           <el-form-item label="状态">
-            <el-select v-model="queryParams.visible" placeholder="请选择" clearable>
+            <el-select v-model="queryParams.visible" placeholder="请选择" clearable style="width: 120px">
               <el-option label="显示" :value="1" />
               <el-option label="隐藏" :value="0" />
             </el-select>
@@ -357,9 +357,7 @@ const handleDelete = async (row) => {
     ElMessage.success('删除成功')
     loadData()
   } catch (e) {
-    if (e !== false) {
-      ElMessage.error('删除失败')
-    }
+    if (e === 'cancel') return;
   }
 }
 

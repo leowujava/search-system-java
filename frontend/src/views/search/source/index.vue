@@ -7,7 +7,7 @@
             <el-input v-model="queryParams.name" placeholder="请输入数据源名称" clearable />
           </el-form-item>
           <el-form-item label="类型">
-            <el-select v-model="queryParams.sourceType" placeholder="请选择" clearable>
+            <el-select v-model="queryParams.sourceType" placeholder="请选择" clearable popper-class="source-select-dropdown" style="width: 120px">
               <el-option label="MySQL" value="MYSQL" />
               <el-option label="Elasticsearch" value="ELASTICSEARCH" />
               <el-option label="HTTP API" value="HTTP_API" />
@@ -15,7 +15,7 @@
             </el-select>
           </el-form-item>
           <el-form-item label="状态">
-            <el-select v-model="queryParams.status" placeholder="请选择" clearable>
+            <el-select v-model="queryParams.status" placeholder="请选择" clearable popper-class="source-select-dropdown" style="width: 120px">
               <el-option label="启用" :value="1" />
               <el-option label="禁用" :value="0" />
             </el-select>
@@ -86,7 +86,7 @@
           <el-input v-model="formData.name" :disabled="isEdit" />
         </el-form-item>
         <el-form-item label="类型" prop="sourceType">
-          <el-select v-model="formData.sourceType">
+          <el-select v-model="formData.sourceType" popper-class="source-select-dropdown" style="width: 100%">
             <el-option label="MySQL" value="MYSQL" />
             <el-option label="Elasticsearch" value="ELASTICSEARCH" />
             <el-option label="HTTP API" value="HTTP_API" />
@@ -310,5 +310,8 @@ onMounted(() => {
   display: flex;
   justify-content: flex-end;
   margin-top: 16px;
+}
+.source-select-dropdown {
+  min-width: 150px !important;
 }
 </style>

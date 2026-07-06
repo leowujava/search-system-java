@@ -10,7 +10,7 @@
             <el-input-number v-model="queryParams.sourceId" :min="1" placeholder="数据源ID" style="width: 150px" />
           </el-form-item>
           <el-form-item label="状态">
-            <el-select v-model="queryParams.status" placeholder="请选择" clearable>
+            <el-select v-model="queryParams.status" placeholder="请选择" clearable style="width: 100px">
               <el-option label="运行中" :value="1" />
               <el-option label="停止" :value="0" />
               <el-option label="暂停" :value="2" />
@@ -76,7 +76,7 @@
           <el-input v-model="formData.name" />
         </el-form-item>
         <el-form-item label="任务类型" prop="taskType">
-          <el-select v-model="formData.taskType">
+          <el-select v-model="formData.taskType" style="width: 100%">
             <el-option label="全量同步" value="FULL" />
             <el-option label="增量同步" value="INCREMENTAL" />
           </el-select>
@@ -202,7 +202,7 @@ const handleDelete = async (row) => {
     await deleteTask(row.id)
     ElMessage.success('删除成功')
     loadData()
-  } catch (e) { if (e !== false) ElMessage.error('删除失败') }
+  } catch (e) { if (e === 'cancel') return }
 }
 
 const handleStart = async (row) => {
