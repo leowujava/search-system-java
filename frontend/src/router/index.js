@@ -28,30 +28,48 @@ const constantRoutes = [
         component: () => import('@/views/dashboard/index.vue'),
         meta: { title: '首页', icon: 'house', hidden: false }
       },
-      {
-        path: 'profile',
-        name: 'Profile',
-        component: () => import('@/views/profile/index.vue'),
-        meta: { title: '个人中心', icon: 'user', hidden: false }
-      },
-      {
-        path: 'system/user',
-        name: 'SystemUser',
-        component: () => import('@/views/system/user/index.vue'),
-        meta: { title: '用户管理', icon: 'user', hidden: false }
-      },
-      {
-        path: 'system/role',
-        name: 'SystemRole',
-        component: () => import('@/views/system/role/index.vue'),
-        meta: { title: '角色管理', icon: 'user', hidden: false }
-      },
-      {
-        path: 'system/menu',
-        name: 'SystemMenu',
-        component: () => import('@/views/system/menu/index.vue'),
-        meta: { title: '菜单管理', icon: 'menu', hidden: false }
-      }
+{
+    path: 'profile',
+    name: 'Profile',
+    component: () => import('@/views/profile/index.vue'),
+    meta: { title: '个人中心', icon: 'user', hidden: false }
+  },
+  {
+    path: 'system/user',
+    name: 'SystemUser',
+    component: () => import('@/views/system/user/index.vue'),
+    meta: { title: '用户管理', icon: 'user', hidden: false }
+  },
+  {
+    path: 'system/role',
+    name: 'SystemRole',
+    component: () => import('@/views/system/role/index.vue'),
+    meta: { title: '角色管理', icon: 'user', hidden: false }
+  },
+  {
+    path: 'system/menu',
+    name: 'SystemMenu',
+    component: () => import('@/views/system/menu/index.vue'),
+    meta: { title: '菜单管理', icon: 'menu', hidden: false }
+  },
+  {
+    path: 'search/source',
+    name: 'SearchSource',
+    component: () => import('@/views/search/source/index.vue'),
+    meta: { title: '数据源管理', icon: 'data-board', hidden: false }
+  },
+  {
+    path: 'search/config',
+    name: 'SearchConfig',
+    component: () => import('@/views/search/config/index.vue'),
+    meta: { title: '搜索配置', icon: 'setting', hidden: false }
+  },
+  {
+    path: 'search/task',
+    name: 'SearchTask',
+    component: () => import('@/views/search/task/index.vue'),
+    meta: { title: '搜索任务', icon: 'timer', hidden: false }
+  }
     ]
   }
 ]
@@ -67,6 +85,9 @@ const extendComponentMap = {
   'system/role/index': () => import('@/views/system/role/index.vue'),
   'system/menu/index': () => import('@/views/system/menu/index.vue'),
   'profile/index': () => import('@/views/profile/index.vue'),
+  'search/source/index': () => import('@/views/search/source/index.vue'),
+  'search/config/index': () => import('@/views/search/config/index.vue'),
+  'search/task/index': () => import('@/views/search/task/index.vue'),
 }
 
 let hasAddedDynamicRoutes = false
