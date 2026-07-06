@@ -302,7 +302,6 @@ INSERT INTO `sys_menu` (`id`, `parent_id`, `name`, `path`, `component`, `redirec
 (2, 1, '用户管理', '/system/user', 'system/user/index', '', 'system:user:list', '', 1, 1, 1, 1, '用户管理页面'),
 (3, 1, '角色管理', '/system/role', 'system/role/index', '', 'system:role:list', '', 2, 1, 1, 1, '角色管理页面'),
 (4, 1, '菜单管理', '/system/menu', 'system/menu/index', '', 'system:menu:list', '', 3, 1, 1, 1, '菜单管理页面'),
-(5, 1, '个人中心', '/system/profile', 'system/profile/index', '', '', 'user', 4, 1, 1, 1, '个人中心页面'),
 -- 搜索管理目录
 (6, 0, '搜索管理', '/search', '', '', '', 'search', 3, 0, 1, 1, '搜索管理目录'),
 -- 搜索管理子菜单
