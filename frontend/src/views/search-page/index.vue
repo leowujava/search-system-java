@@ -68,20 +68,9 @@
         </div>
       </div>
 
-      <div class="search-results" v-loading="loading">
+      <div class="results-wrapper" v-loading="loading">
         <div class="results-header" v-if="result.total > 0">
           <span>找到约 {{ result.total }} 条结果</span>
-          <div class="results-actions">
-            <span class="results-page">第 {{ result.pageNum }} / {{ totalPages }} 页</span>
-            <el-pagination
-              v-model:current-page="result.pageNum"
-              :page-size="result.pageSize"
-              :total="result.total"
-              layout="prev, pager, next, jumper"
-              small
-              @current-change="handleSearch(true)"
-            />
-          </div>
         </div>
 
         <div class="results-list" v-if="result.items.length > 0">
@@ -98,7 +87,17 @@
           </div>
         </div>
 
-        <el-empty v-else-if="!loading && searched" description="未找到相关搜索内容" />
+        <el-empty v-if="result.items.length === 0 && !loading" description="未找到相关搜索内容" />
+      </div>
+
+      <div class="results-pagination" v-if="result.total > 0">
+        <el-pagination
+          v-model:current-page="result.pageNum"
+          :page-size="result.pageSize"
+          :total="result.total"
+          layout="total, prev, pager, next, jumper"
+          @current-change="handleSearch(true)"
+        />
       </div>
     </div>
   </div>
@@ -226,9 +225,9 @@ const handleSearch = async (isPageChange = false) => {
       pageNum: result.pageNum,
       pageSize: result.pageSize
     });
-    result.total = res.data.total;
-    result.pageNum = res.data.pageNum;
-    result.pageSize = res.data.pageSize;
+    result.total = Number(res.data.total);
+    result.pageNum = Number(res.data.pageNum);
+    result.pageSize = Number(res.data.pageSize);
     result.items = res.data.items;
     const qs = pushToQuery();
     if (qs) {
@@ -348,8 +347,22 @@ onMounted(() => {
 
 .search-results {
   flex: 1;
+  overflow: hidden;
+}
+
+.results-wrapper {
+  flex: 1;
   overflow: auto;
   padding: 20px 24px;
+}
+
+.results-pagination {
+  padding: 16px 24px;
+  background: #fff;
+  border-top: 1px solid #ebeef5;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
 }
 
 .results-header {
@@ -360,20 +373,10 @@ onMounted(() => {
   padding: 0 4px;
 }
 
-.results-header span {
-  font-size: 14px;
-  color: #606266;
-}
-
-.results-actions {
+.pagination {
   display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.results-page {
-  font-size: 13px;
-  color: #909399;
+  justify-content: flex-end;
+  margin-top: 16px;
 }
 
 .results-list {
@@ -409,17 +412,6 @@ onMounted(() => {
 
 .result-title:hover {
   text-decoration: underline;
-}
-
-.result-description {
-  font-size: 14px;
-  color: #606266;
-  line-height: 1.7;
-  margin: 0 0 8px 0;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
 }
 
 .result-snippet {
