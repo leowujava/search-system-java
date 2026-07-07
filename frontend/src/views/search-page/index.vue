@@ -82,11 +82,10 @@
         <div class="results-list" v-if="result.items.length > 0">
           <div class="result-item" v-for="item in result.items" :key="item.id">
             <div class="result-main">
-<a class="result-title" :href="item.url" target="_blank" @click.prevent="handleViewDetail(item)" v-html="item.title"></a>
+<a class="result-title" @click.prevent="handleViewDetail(item)" v-html="item.title"></a>
               <p class="result-snippet" v-if="item.description" v-html="item.description"></p>
               <p class="result-content" v-if="item.content" v-html="item.content"></p>
               <div class="result-meta">
-                <span class="url-text" v-if="item.url">{{ truncateUrl(item.url) }}</span>
                 <span class="timestamp" v-if="item.timestamp">发布时间：{{ formatDate(item.timestamp) }}</span>
               </div>
             </div>
@@ -168,13 +167,6 @@ const highlightKeyword = (text) => {
   const escaped = keyword.value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
   const regex = new RegExp(`(${escaped})`, 'gi')
   return text.replace(regex, '<span class="hl-red">$1</span>')
-}
-
-const truncateUrl = (url) => {
-  if (!url) return ''
-  const maxLen = 40
-  if (url.length <= maxLen) return url
-  return url.substring(0, maxLen) + '...'
 }
 
 const formatDate = (timestamp) => {
@@ -472,14 +464,6 @@ onMounted(() => {
   font-size: 13px;
   color: #909399;
   flex-wrap: wrap;
-}
-
-.url-text {
-  color: #909399;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  max-width: 300px;
 }
 
 .timestamp {
