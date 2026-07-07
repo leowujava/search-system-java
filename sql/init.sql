@@ -299,25 +299,25 @@ INSERT INTO `sys_user_role` (`id`, `user_id`, `role_id`) VALUES
 -- 菜单树
 -- 根目录菜单
 INSERT INTO `sys_menu` (`id`, `parent_id`, `name`, `path`, `component`, `redirect`, `permission`, `icon`, `sort`, `type`, `visible`, `status`, `remark`) VALUES
-(10, 0, '仪表盘', '/dashboard', 'dashboard/index', '', '', 'dashboard', 1, 1, 1, 1, '系统仪表盘页面'),
+(10, 0, '仪表盘', '/dashboard', 'dashboard/index', '', '', 'home-filled', 1, 1, 1, 1, '系统仪表盘页面'),
 
 -- 系统管理目录
-(1, 0, '系统管理', '/system', '', '', '', 'system', 2, 0, 1, 1, '系统管理目录'),
+(1, 0, '系统管理', '/system', '', '', '', 'menu', 2, 0, 1, 1, '系统管理目录'),
 -- 系统管理子菜单
-(2, 1, '用户管理', '/system/user', 'system/user/index', '', 'system:user:list', '', 1, 1, 1, 1, '用户管理页面'),
-(3, 1, '角色管理', '/system/role', 'system/role/index', '', 'system:role:list', '', 2, 1, 1, 1, '角色管理页面'),
-(4, 1, '菜单管理', '/system/menu', 'system/menu/index', '', 'system:menu:list', '', 3, 1, 1, 1, '菜单管理页面'),
+(2, 1, '用户管理', '/system/user', 'system/user/index', '', 'system:user:list', 'user', 1, 1, 1, 1, '用户管理页面'),
+(3, 1, '角色管理', '/system/role', 'system/role/index', '', 'system:role:list', 'tools', 2, 1, 1, 1, '角色管理页面'),
+(4, 1, '菜单管理', '/system/menu', 'system/menu/index', '', 'system:menu:list', 'document', 3, 1, 1, 1, '菜单管理页面'),
 -- 搜索管理目录
 (6, 0, '搜索管理', '/search', '', '', '', 'search', 3, 0, 1, 1, '搜索管理目录'),
 -- 搜索管理子菜单
-(7, 6, '数据源管理', '/search/source', 'search/source/index', '', 'search:source:list', '', 1, 1, 1, 1, '数据源管理页面'),
-(8, 6, '搜索配置', '/search/config', 'search/config/index', '', 'search:config:list', '', 2, 1, 1, 1, '搜索配置页面'),
-(9, 6, '搜索任务', '/search/task', 'search/task/index', '', 'search:task:list', '', 3, 1, 1, 1, '定时搜索任务管理'),
+(7, 6, '数据源管理', '/search/source', 'search/source/index', '', 'search:source:list', 'link', 1, 1, 1, 1, '数据源管理页面'),
+(8, 6, '搜索配置', '/search/config', 'search/config/index', '', 'search:config:list', 'setting', 2, 1, 1, 1, '搜索配置页面'),
+(9, 6, '搜索任务', '/search/task', 'search/task/index', '', 'search:task:list', 'timer', 3, 1, 1, 1, '定时搜索任务管理'),
 -- 监控管理目录
 (11, 0, '监控管理', '/monitor', '', '', '', 'monitor', 4, 0, 1, 1, '监控管理目录'),
 -- 监控管理子菜单
-(12, 11, '操作日志', '/monitor/operlog', 'monitor/operlog/index', '', 'monitor:operlog:list', '', 1, 1, 1, 1, '操作日志页面'),
-(13, 11, '登录日志', '/monitor/loginlog', 'monitor/loginlog/index', '', 'monitor:loginlog:list', '', 2, 1, 1, 1, '登录日志页面');
+(12, 11, '操作日志', '/monitor/operlog', 'monitor/operlog/index', '', 'monitor:operlog:list', 'document', 1, 1, 1, 1, '操作日志页面'),
+(13, 11, '登录日志', '/monitor/loginlog', 'monitor/loginlog/index', '', 'monitor:loginlog:list', 'monitor', 2, 1, 1, 1, '登录日志页面');
 
 -- 用户管理按钮权限 (type=2)
 INSERT INTO `sys_menu` (`id`, `parent_id`, `name`, `path`, `component`, `redirect`, `permission`, `icon`, `sort`, `type`, `visible`, `status`, `remark`) VALUES

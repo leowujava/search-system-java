@@ -55,7 +55,8 @@ import { useUserStore } from '@/store/user'
 import { useAppStore } from '@/store/app'
 import { ElMessageBox } from 'element-plus'
 import {
-  HomeFilled, Menu, Search, Monitor, User, Document, Tools, ArrowDown
+  HomeFilled, Menu, Search, Monitor, User, Document, Tools, ArrowDown,
+  Connection, Setting, Timer, Files, List, Folder, FolderOpened
 } from '@element-plus/icons-vue'
 import MenuContent from './MenuContent.vue'
 
@@ -76,7 +77,23 @@ const iconMap = {
   monitor: Monitor,
   user: User,
   document: Document,
-  tools: Tools
+  tools: Tools,
+  'home-filled': HomeFilled,
+  'home_filled': HomeFilled,
+  'homefilled': HomeFilled,
+  'menu': Menu,
+  'link': Connection,
+  'Link': Connection,
+  'setting': Setting,
+  'timer': Timer,
+  'files': Files,
+  'Role': Tools,
+  'role': Tools,
+  'roleManagement': Tools,
+  List: List,
+  folder: Folder,
+  'folder-open': FolderOpened,
+  'arrow-down': ArrowDown
 }
 
 const resolveIcon = (icon) => {
