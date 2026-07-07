@@ -19,60 +19,66 @@
               <el-icon><Search /></el-icon>
               搜索
             </el-button>
+            <el-button @click="resetSearch" style="margin-left: 8px;">
+              <el-icon><Refresh /></el-icon>
+              重置
+            </el-button>
           </template>
         </el-input>
-      </div>
-      <div class="search-actions">
-        <el-button text @click="resetSearch">重置</el-button>
-        <el-button text @click="loginButton">登录系统</el-button>
       </div>
     </div>
 
     <div class="search-body">
-      <div class="search-filters">
-        <div class="filter-item">
-          <span class="filter-label">搜索类型</span>
-          <el-select v-model="filters.queryType" placeholder="请选择" clearable style="width: 150px;">
-            <el-option label="关键词搜索" value="KEYWORD" />
-            <el-option label="语义搜索" value="SEMANTIC" />
-            <el-option label="混合搜索" value="HYBRID" />
-          </el-select>
+      <div class="search-filters" :class="{ collapsed: isFiltersCollapsed }">
+
+        <div class="filters-toggle" @click="isFiltersCollapsed = !isFiltersCollapsed">
+          <span class="filters-toggle-label">高级搜索</span>
+          <el-icon class="arrow-icon" :class="{ rotated: !isFiltersCollapsed }"><ArrowDown /></el-icon>
         </div>
-        <div class="filter-item">
-          <span class="filter-label">时间范围</span>
-          <el-date-picker
-            v-model="filters.timeRange"
-            type="daterange"
-            start-placeholder="开始日期"
-            end-placeholder="结束日期"
-            value-format="YYYY-MM-DD"
-            style="width: 250px;"
-          />
-        </div>
-        <div class="filter-item">
-          <span class="filter-label">文档类型</span>
-          <el-select v-model="filters.docType" placeholder="请选择" clearable style="width: 150px;">
-            <el-option label="全部" value="" />
-            <el-option label="技术博客" value="TECH_BLOG" />
-            <el-option label="运维部署" value="DEVOPS_GUIDE" />
-            <el-option label="开发文档" value="DEV_DOCS" />
-          </el-select>
-        </div>
-        <div class="filter-item">
-          <span class="filter-label">排序</span>
-          <el-select v-model="filters.sortField" placeholder="请选择" style="width: 180px;" @change="handleSearch(false)">
-            <el-option label="相关度排序" value="relevance" />
-            <el-option label="最新优先" value="timestamp:desc" />
-            <el-option label="最旧优先" value="timestamp:asc" />
-          </el-select>
+
+        <div class="filters-content" v-show="!isFiltersCollapsed">
+          <div class="filter-row">
+            <div class="filter-item">
+              <span class="filter-label">搜索类型</span>
+              <el-select v-model="filters.queryType" placeholder="请选择" clearable style="width: 100%">
+                <el-option label="关键词搜索" value="KEYWORD" />
+                <el-option label="语义搜索" value="SEMANTIC" />
+                <el-option label="混合搜索" value="HYBRID" />
+              </el-select>
+            </div>
+            <div class="filter-item">
+              <span class="filter-label">文档类型</span>
+              <el-select v-model="filters.docType" placeholder="请选择" clearable style="width: 100%">
+                <el-option label="全部" value="" />
+                <el-option label="技术博客" value="TECH_BLOG" />
+                <el-option label="运维部署" value="DEVOPS_GUIDE" />
+                <el-option label="开发文档" value="DEV_DOCS" />
+              </el-select>
+            </div>
+            <div class="filter-item">
+              <span class="filter-label">排序</span>
+              <el-select v-model="filters.sortField" placeholder="请选择" style="width: 100%" @change="handleSearch(false)">
+                <el-option label="相关度排序" value="relevance" />
+                <el-option label="最新优先" value="timestamp:desc" />
+                <el-option label="最旧优先" value="timestamp:asc" />
+              </el-select>
+            </div>
+            <div class="filter-item">
+              <span class="filter-label">时间范围</span>
+              <el-date-picker
+                v-model="filters.timeRange"
+                type="daterange"
+                start-placeholder="开始日期"
+                end-placeholder="结束日期"
+                value-format="YYYY-MM-DD"
+                style="width: 100%"
+              />
+            </div>
+          </div>
         </div>
       </div>
 
       <div class="results-wrapper" v-loading="loading">
-        <div class="results-header" v-if="result.total > 0">
-          <span>找到约 {{ result.total }} 条结果</span>
-        </div>
-
         <div class="results-list" v-if="result.items.length > 0">
           <div class="result-item" v-for="item in result.items" :key="item.id">
             <div class="result-main">
@@ -106,7 +112,7 @@
 <script setup>
 import { ref, reactive, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
-import { Search, View, Link, ArrowUp, ArrowDown } from '@element-plus/icons-vue'
+import { Search, Refresh, ArrowDown } from '@element-plus/icons-vue'
 import { search } from '@/api/search'
 
 const router = useRouter()
@@ -114,6 +120,7 @@ const keyword = ref('')
 const loading = ref(false)
 const searched = ref(false)
 const showFullContent = ref(null)
+const isFiltersCollapsed = ref(true)
 
 const filters = reactive({
   sourceId: null,
@@ -133,10 +140,6 @@ const result = reactive({
 const totalPages = computed(() => {
   return Math.ceil(result.total / result.pageSize) || 1
 })
-
-const loginButton = () => {
-  router.push('/login')
-}
 
 const resetSearch = () => {
   keyword.value = ''
@@ -306,16 +309,6 @@ onMounted(() => {
   margin: 0 auto;
 }
 
-.search-actions {
-  display: flex;
-  justify-content: center;
-  padding-top: 12px;
-}
-
-.search-actions .el-button {
-  color: #606266;
-}
-
 .search-body {
   flex: 1;
   display: flex;
@@ -324,25 +317,70 @@ onMounted(() => {
 }
 
 .search-filters {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 16px 24px;
+  flex-shrink: 0;
+  padding: 0 24px;
   background: #fff;
   border-bottom: 1px solid #ebeef5;
-  flex-wrap: wrap;
+  transition: max-height 0.3s ease;
+  max-height: 48px;
+  overflow: hidden;
+}
+
+.search-filters:not(.collapsed) {
+  max-height: 300px;
+  padding-top: 6px;
+}
+
+.filters-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  color: #909399;
+  transition: color 0.2s;
+  padding: 12px 0 8px;
+  user-select: none;
+}
+
+.filters-toggle:hover {
+  color: #409eff;
+}
+
+.filters-toggle .arrow-icon {
+  font-size: 14px;
+  transition: transform 0.3s;
+}
+
+.filters-toggle .arrow-icon.rotated {
+  transform: rotate(180deg);
+}
+
+.filters-content {
+  width: 100%;
+  padding: 4px 0 12px;
+}
+
+.filter-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  align-items: start;
 }
 
 .filter-item {
   display: flex;
-  align-items: center;
-  gap: 8px;
+  flex-direction: column;
+  gap: 6px;
 }
 
 .filter-label {
-  font-size: 14px;
-  color: #606266;
+  font-size: 13px;
+  color: #909399;
   white-space: nowrap;
+  display: block;
+  margin-bottom: 6px;
 }
 
 .search-results {
@@ -363,14 +401,6 @@ onMounted(() => {
   display: flex;
   justify-content: flex-end;
   align-items: center;
-}
-
-.results-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 16px;
-  padding: 0 4px;
 }
 
 .pagination {
