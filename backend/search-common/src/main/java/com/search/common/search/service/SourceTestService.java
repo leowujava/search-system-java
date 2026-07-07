@@ -8,7 +8,6 @@ import org.springframework.stereotype.Service;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
-import java.util.concurrent.TimeoutException;
 
 @Slf4j
 @Service
