@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.search.api.search.dto.SearchSourceQueryRequest;
 import com.search.api.search.dto.SearchSourceSaveRequest;
+import com.search.common.annotation.Log;
 import com.search.common.core.Result;
 import com.search.search.entity.SearchSource;
 import com.search.search.mapper.SearchSourceMapper;
@@ -41,8 +42,9 @@ public class SearchSourceController {
         return Result.success(sourceMapper.selectById(id));
     }
 
-    @PostMapping("/add")
+@PostMapping("/add")
     @Operation(summary = "新增数据源")
+    @Log(title = "数据源", businessType = 1)
     public Result<Void> add(@RequestBody SearchSourceSaveRequest request) {
         SearchSource source = new SearchSource();
         source.setName(request.getName());
@@ -69,8 +71,9 @@ public class SearchSourceController {
         return Result.success();
     }
 
-    @PutMapping("/edit")
+@PutMapping("/edit")
     @Operation(summary = "修改数据源")
+    @Log(title = "数据源", businessType = 2)
     public Result<Void> edit(@RequestBody SearchSourceSaveRequest request) {
         SearchSource source = new SearchSource();
         source.setId(request.getId());
@@ -90,8 +93,9 @@ public class SearchSourceController {
         return Result.success();
     }
 
-    @DeleteMapping("/{id}")
+@DeleteMapping("/{id}")
     @Operation(summary = "删除数据源")
+    @Log(title = "数据源", businessType = 3)
     public Result<Void> delete(@PathVariable("id") Long id) {
         sourceMapper.deleteById(id);
         return Result.success();

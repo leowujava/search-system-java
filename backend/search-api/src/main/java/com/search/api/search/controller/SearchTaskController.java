@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.search.api.search.dto.SearchTaskQueryRequest;
 import com.search.api.search.dto.SearchTaskSaveRequest;
+import com.search.common.annotation.Log;
 import com.search.common.core.Result;
 import com.search.search.entity.SearchTask;
 import com.search.search.mapper.SearchTaskMapper;
@@ -41,6 +42,7 @@ public class SearchTaskController {
 
     @PostMapping("/add")
     @Operation(summary = "新增任务")
+    @Log(title = "搜索任务", businessType = 1)
     public Result<Void> add(@RequestBody SearchTaskSaveRequest request) {
         SearchTask task = new SearchTask();
         task.setName(request.getName());
@@ -56,6 +58,7 @@ public class SearchTaskController {
 
     @PutMapping("/edit")
     @Operation(summary = "修改任务")
+    @Log(title = "搜索任务", businessType = 2)
     public Result<Void> edit(@RequestBody SearchTaskSaveRequest request) {
         SearchTask task = new SearchTask();
         task.setId(request.getId());
@@ -72,6 +75,7 @@ public class SearchTaskController {
 
     @DeleteMapping("/{id}")
     @Operation(summary = "删除任务")
+    @Log(title = "搜索任务", businessType = 3)
     public Result<Void> delete(@PathVariable("id") Long id) {
         taskMapper.deleteById(id);
         return Result.success();

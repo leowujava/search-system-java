@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.search.api.system.dto.RoleQueryRequest;
 import com.search.api.system.dto.RoleSaveRequest;
+import com.search.common.annotation.Log;
 import com.search.common.core.Result;
 import com.search.user.entity.SysRole;
 import com.search.user.entity.SysRoleMenu;
@@ -58,6 +59,7 @@ public class RoleController {
 
     @PostMapping("/add")
     @Operation(summary = "新增角色")
+    @Log(title = "角色", businessType = 1)
     public Result<Void> add(@RequestBody RoleSaveRequest request) {
         SysRole role = new SysRole();
         role.setName(request.getName());
@@ -82,6 +84,7 @@ public class RoleController {
 
     @PutMapping("/edit")
     @Operation(summary = "修改角色")
+    @Log(title = "角色", businessType = 2)
     public Result<Void> edit(@RequestBody RoleSaveRequest request) {
         SysRole role = new SysRole();
         role.setId(request.getId());
@@ -101,6 +104,7 @@ public class RoleController {
 
     @DeleteMapping("/{id}")
     @Operation(summary = "删除角色")
+    @Log(title = "角色", businessType = 3)
     public Result<Void> delete(@PathVariable("id") Long id) {
         roleMapper.deleteById(id);
         return Result.success();

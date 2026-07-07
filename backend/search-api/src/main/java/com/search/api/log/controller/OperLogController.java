@@ -13,6 +13,10 @@ import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.util.Objects;
+import java.util.Objects;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -32,9 +36,20 @@ public class OperLogController {
         var queryWrapper = new LambdaQueryWrapper<OperLog>()
                 .like(StringUtils.hasText(request.getTitle()), OperLog::getTitle, request.getTitle())
                 .like(StringUtils.hasText(request.getOperName()), OperLog::getOperName, request.getOperName())
+                .like(StringUtils.hasText(request.getDeptName()), OperLog::getDeptName, request.getDeptName())
                 .eq(StringUtils.hasText(request.getStatus()), OperLog::getStatus, request.getStatus())
                 .eq(StringUtils.hasText(request.getBusinessType()), OperLog::getBusinessType, request.getBusinessType())
-                .orderByDesc(OperLog::getCreateTime);
+                .eq(StringUtils.hasText(request.getOperUrl()), OperLog::getOperUrl, request.getOperUrl())
+                .like(StringUtils.hasText(request.getMethod()), OperLog::getMethod, request.getMethod());
+
+        if (Objects.nonNull(request.getStartTime())) {
+            queryWrapper.ge(OperLog::getCreateTime, LocalDateTime.of(request.getStartTime(), LocalTime.MIN));
+        }
+        if (Objects.nonNull(request.getEndTime())) {
+            queryWrapper.le(OperLog::getCreateTime, LocalDateTime.of(request.getEndTime(), LocalTime.MAX));
+        }
+
+        queryWrapper.orderByDesc(OperLog::getCreateTime);
         return Result.success(operLogMapper.selectPage(page, queryWrapper));
     }
 
@@ -44,7 +59,10 @@ public class OperLogController {
         var queryWrapper = new LambdaQueryWrapper<OperLog>()
                 .like(StringUtils.hasText(request.getTitle()), OperLog::getTitle, request.getTitle())
                 .like(StringUtils.hasText(request.getOperName()), OperLog::getOperName, request.getOperName())
+                .like(StringUtils.hasText(request.getDeptName()), OperLog::getDeptName, request.getDeptName())
                 .eq(StringUtils.hasText(request.getStatus()), OperLog::getStatus, request.getStatus())
+                .eq(StringUtils.hasText(request.getBusinessType()), OperLog::getBusinessType, request.getBusinessType())
+                .eq(StringUtils.hasText(request.getOperUrl()), OperLog::getOperUrl, request.getOperUrl())
                 .orderByDesc(OperLog::getCreateTime);
         return Result.success(operLogMapper.selectList(queryWrapper));
     }
@@ -66,34 +84,32 @@ public class OperLogController {
     @GetMapping("/statistics")
     @Operation(summary = "操作日志统计")
     public Result<Map<String, Object>> statistics() {
-        Map<String, Object> map = new LinkedHashMap<>();
         LocalDate today = LocalDate.now();
-        List<OperLog> allRecords = operLogMapper.selectList(new LambdaQueryWrapper<OperLog>().orderByDesc(OperLog::getCreateTime));
+        LocalDateTime startOfDay = LocalDateTime.of(today, LocalTime.MIN);
+        LocalDateTime endOfDay = LocalDateTime.of(today, LocalTime.MAX);
 
-        long todayCount = allRecords.stream()
-                .filter(log -> log.getCreateTime() != null && log.getCreateTime().toLocalDate().equals(today))
-                .count();
+        long todayCount = operLogMapper.selectCount(
+                new LambdaQueryWrapper<OperLog>()
+                        .ge(OperLog::getCreateTime, startOfDay)
+                        .le(OperLog::getCreateTime, endOfDay));
 
-        long successCount = allRecords.stream()
-                .filter(log -> "0".equals(log.getStatus()))
-                .count();
+        long successCount = operLogMapper.selectCount(
+                new LambdaQueryWrapper<OperLog>()
+                        .eq(OperLog::getStatus, "0"));
 
-        long failCount = allRecords.stream()
-                .filter(log -> "1".equals(log.getStatus()))
-                .count();
+        long failCount = operLogMapper.selectCount(
+                new LambdaQueryWrapper<OperLog>()
+                        .eq(OperLog::getStatus, "1"));
 
-        Map<String, Long> typeMap = allRecords.stream()
-                .filter(log -> log.getBusinessType() != null)
-                .collect(java.util.stream.Collectors.groupingBy(
-                        OperLog::getBusinessType,
-                        java.util.stream.Collectors.counting()
-                ));
+        long totalCount = operLogMapper.selectCount(null);
 
+        Map<String, Object> map = new LinkedHashMap<>();
         map.put("todayCount", todayCount);
         map.put("successCount", successCount);
         map.put("failCount", failCount);
-        map.put("total", allRecords.size());
-        map.put("typeStats", typeMap);
+        map.put("total", totalCount);
+        map.put("successRate", totalCount > 0 ? String.format("%.2f%%", (double)successCount/totalCount*100) : "0.00%");
+
         return Result.success(map);
     }
 }

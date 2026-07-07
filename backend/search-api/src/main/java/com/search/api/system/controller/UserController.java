@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.search.api.system.dto.UserQueryRequest;
 import com.search.api.system.dto.UserSaveRequest;
+import com.search.common.annotation.Log;
 import com.search.common.core.Result;
 import com.search.user.entity.SysUser;
 import com.search.user.entity.SysUserRole;
@@ -63,8 +64,9 @@ public class UserController {
         return Result.success(user);
     }
 
-    @PostMapping("/add")
+@PostMapping("/add")
     @Operation(summary = "新增用户")
+    @Log(title = "用户", businessType = 1)
     public Result<Void> add(@RequestBody UserSaveRequest request) {
         SysUser user = new SysUser();
         user.setUsername(request.getUsername());
@@ -90,8 +92,9 @@ public class UserController {
         return Result.success();
     }
 
-    @PutMapping("/edit")
+@PutMapping("/edit")
     @Operation(summary = "修改用户")
+    @Log(title = "用户", businessType = 2)
     public Result<Void> edit(@RequestBody UserSaveRequest request) {
         SysUser user = new SysUser();
         user.setId(request.getId());
@@ -114,15 +117,17 @@ public class UserController {
         return Result.success();
     }
 
-    @DeleteMapping("/{id}")
+@DeleteMapping("/{id}")
     @Operation(summary = "删除用户（逻辑删除）")
+    @Log(title = "用户", businessType = 3)
     public Result<Void> delete(@PathVariable("id") Long id) {
         userMapper.deleteById(id);
         return Result.success();
     }
 
-    @PostMapping("/resetPwd")
+@PostMapping("/resetPwd")
     @Operation(summary = "重置密码")
+    @Log(title = "用户", businessType = 2)
     public Result<Void> resetPwd(@RequestParam("id") Long id, @RequestParam("password") String password) {
         SysUser user = new SysUser();
         user.setId(id);
@@ -133,6 +138,7 @@ public class UserController {
 
     @PostMapping("/changePwd")
     @Operation(summary = "修改密码")
+    @Log(title = "用户管理", businessType = 2)
     public Result<Void> changePwd(@RequestParam("oldPwd") String oldPwd, @RequestParam("newPwd") String newPwd) {
         SysUser user = userMapper.selectById(1L);
         if (user == null) {

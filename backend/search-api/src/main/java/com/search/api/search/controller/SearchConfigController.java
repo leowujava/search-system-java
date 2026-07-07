@@ -5,6 +5,7 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.search.api.search.dto.SearchConfigQueryRequest;
 import com.search.api.search.dto.SearchConfigSaveRequest;
+import com.search.common.annotation.Log;
 import com.search.common.core.Result;
 import com.search.search.entity.SearchConfig;
 import com.search.search.mapper.SearchConfigMapper;
@@ -45,6 +46,7 @@ public class SearchConfigController {
 
     @PostMapping("/add")
     @Operation(summary = "新增搜索配置")
+    @Log(title = "搜索配置", businessType = 1)
     public Result<Void> add(@RequestBody SearchConfigSaveRequest request) {
         SearchConfig config = toEntity(request);
         configMapper.insert(config);
@@ -53,6 +55,7 @@ public class SearchConfigController {
 
     @PutMapping("/edit")
     @Operation(summary = "修改搜索配置")
+    @Log(title = "搜索配置", businessType = 2)
     public Result<Void> edit(@RequestBody SearchConfigSaveRequest request) {
         SearchConfig config = toEntity(request);
         configMapper.updateById(config);
@@ -61,6 +64,7 @@ public class SearchConfigController {
 
     @DeleteMapping("/{id}")
     @Operation(summary = "删除搜索配置")
+    @Log(title = "搜索配置", businessType = 3)
     public Result<Void> delete(@PathVariable("id") Long id) {
         configMapper.deleteById(id);
         return Result.success();

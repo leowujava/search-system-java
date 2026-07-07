@@ -114,6 +114,7 @@ CREATE TABLE `sys_oper_log` (
     `title` VARCHAR(50) DEFAULT '' COMMENT '模块标题',
     `business_type` TINYINT DEFAULT 0 COMMENT '业务类型(0-其他,1-新增,2-修改,3-删除,4-授权,5-导出,6-导入,7-强退,8-生成代码,9-清空数据)',
     `method` VARCHAR(200) DEFAULT '' COMMENT '方法名称',
+    `request_method` VARCHAR(10) DEFAULT '' COMMENT '请求方式(GET/POST/PUT/DELETE等)',
     `operator_type` TINYINT DEFAULT 1 COMMENT '操作类别(0-其它,1-后台用户,2-手机端用户)',
     `oper_name` VARCHAR(50) DEFAULT '' COMMENT '操作人员',
     `dept_name` VARCHAR(50) DEFAULT '' COMMENT '部门名称',
@@ -123,14 +124,17 @@ CREATE TABLE `sys_oper_log` (
     `oper_param` VARCHAR(2000) DEFAULT '' COMMENT '请求参数',
     `json_result` VARCHAR(2000) DEFAULT '' COMMENT '返回参数',
     `status` TINYINT DEFAULT 0 COMMENT '操作状态(0-正常,1-异常)',
-    `error_msg` VARCHAR(2000) DEFAULT '' COMMENT '错误消息',
-    `oper_time` DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '消耗时间',
+    `error_msg` TEXT DEFAULT NULL COMMENT '错误消息',
     `cost_time` BIGINT DEFAULT 0 COMMENT '消耗时间(毫秒)',
+    `create_time` DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    `update_time` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
     `del_flag` TINYINT DEFAULT 0 COMMENT '删除标志(0-存在,1-删除)',
     PRIMARY KEY (`id`),
-    KEY `idx_oper_time` (`oper_time`),
+    KEY `idx_create_time` (`create_time`),
+    KEY `idx_oper_name` (`oper_name`),
     KEY `idx_business_type` (`business_type`),
-    KEY `idx_status` (`status`)
+    KEY `idx_status` (`status`),
+    KEY `idx_dept_name` (`dept_name`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='操作日志表';
 
 -- ----------------------------
