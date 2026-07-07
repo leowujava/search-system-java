@@ -2,8 +2,6 @@ package com.search.api.system.dto;
 
 import lombok.Data;
 
-import java.util.List;
-
 @Data
 public class RoleQueryRequest {
 

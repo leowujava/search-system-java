@@ -2,7 +2,6 @@ package com.search.api.log.controller;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.search.api.common.PageRequest;
 import com.search.api.log.dto.LoginLogQueryRequest;
 import com.search.api.log.entity.LoginLog;
 import com.search.api.log.mapper.LoginLogMapper;

@@ -10,7 +10,6 @@ import com.search.user.entity.SysRoleMenu;
 import com.search.user.entity.SysUserRole;
 import com.search.user.mapper.SysRoleMapper;
 import com.search.user.mapper.SysRoleMenuMapper;
-import com.search.user.mapper.SysUserMapper;
 import com.search.user.mapper.SysUserRoleMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -25,7 +24,6 @@ public class RoleServiceImpl implements RoleService {
 
     private final SysRoleMapper roleMapper;
     private final SysRoleMenuMapper roleMenuMapper;
-    private final SysUserMapper userMapper;
     private final SysUserRoleMapper userRoleMapper;
 
     @Override
