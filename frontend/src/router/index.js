@@ -69,6 +69,18 @@ const constantRoutes = [
     name: 'SearchTask',
     component: () => import('@/views/search/task/index.vue'),
     meta: { title: '搜索任务', icon: 'timer', hidden: false }
+  },
+  {
+    path: 'monitor/operlog',
+    name: 'MonitorOperLog',
+    component: () => import('@/views/monitor/operlog/index.vue'),
+    meta: { title: '操作日志', icon: 'document', hidden: false }
+  },
+  {
+    path: 'monitor/loginlog',
+    name: 'MonitorLoginLog',
+    component: () => import('@/views/monitor/loginlog/index.vue'),
+    meta: { title: '登录日志', icon: 'document-checked', hidden: false }
   }
     ]
   }
@@ -88,6 +100,8 @@ const extendComponentMap = {
   'search/source/index': () => import('@/views/search/source/index.vue'),
   'search/config/index': () => import('@/views/search/config/index.vue'),
   'search/task/index': () => import('@/views/search/task/index.vue'),
+  'monitor/operlog/index': () => import('@/views/monitor/operlog/index.vue'),
+  'monitor/loginlog/index': () => import('@/views/monitor/loginlog/index.vue'),
 }
 
 let hasAddedDynamicRoutes = false

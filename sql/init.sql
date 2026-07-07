@@ -126,6 +126,7 @@ CREATE TABLE `sys_oper_log` (
     `error_msg` VARCHAR(2000) DEFAULT '' COMMENT '错误消息',
     `oper_time` DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '消耗时间',
     `cost_time` BIGINT DEFAULT 0 COMMENT '消耗时间(毫秒)',
+    `del_flag` TINYINT DEFAULT 0 COMMENT '删除标志(0-存在,1-删除)',
     PRIMARY KEY (`id`),
     KEY `idx_oper_time` (`oper_time`),
     KEY `idx_business_type` (`business_type`),
